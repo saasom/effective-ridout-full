@@ -1,0 +1,6 @@
+{
+  "challenge_module": "RidoutFullChallenge",
+  "solution_module": "RidoutFullSolution",
+  "theorem_names": ["EffectiveRidoutFull.effective_ridout_nonprimitive"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

@@ -1,0 +1,121 @@
+version: "v0.4"
+result_origin: original
+
+project:
+  name: "Effective Ridout for integer polynomials of arbitrary content"
+  description: >-
+    Let f be an integer polynomial of degree d ≥ 2, irreducible over ℚ, with
+    real root α. No primitivity assumption is made on f. Put h = 1 + log ∑ᵢ |fᵢ|
+    using the coefficients as given. For a finite set S of primes put
+    s = ∑_{ℓ∈S} log ℓ. For real 0 < ε ≤ 1 let m = ⌈1/ε⌉ and let R be the
+    explicit function granvilleCutoff in RidoutFullChallenge.lean.
+    For all coprime integers x ≠ 0 and y > 0 we prove
+    y^(-2−ε) < |α − x/y| ∏_{ℓ∈S} (|x|_ℓ |y|_ℓ)
+    whenever (R(d+2,m) + 1)(h + s) ≤ log y. All logarithms are natural
+    and |ℓ|_ℓ = 1/ℓ. Passing to the primitive part preserves the degree and
+    root and can only decrease the height. The extra summand in the multiplier
+    allows equality at the threshold.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Effective Ridout for integer polynomials of arbitrary content"
+    type: original-proof
+    relationship: other
+    note: >-
+      This companion gives the arbitrary-content, weak-threshold extension
+      of the effective Ridout inequality obtained by whole-value scalar
+      Bézout clearing. The extension is proved here. The primitive case
+      and the underlying radical estimate come from GranvilleRidout.
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    location: "11 December 2026, Theorem 3.1 and Appendix A"
+    note: >-
+      [V] supplies the integer probe obstruction and the quantitative scales
+      used upstream in the radical estimate.
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    location: "11 December 2026, Lemmas 2.2, 3.2 and 3.3"
+    note: >-
+      [W] supplies Witt-ring substitution, counting and translation methods
+      used through the upstream Lean development.
+  - title: "Rational approximations to algebraic numbers"
+    authors: ["Klaus Friedrich Roth"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/S0025579300000644"
+    location: "Mathematika, Vol. 2, Issue 1 (1955), pp. 1–20; Corrigendum, Vol. 2, Issue 2 (1955), p. 168 (https://doi.org/10.1112/S0025579300000826)"
+  - title: "Rational approximations to algebraic numbers"
+    authors: ["D. Ridout"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/S0025579300001182"
+    location: "Mathematika, Vol. 4, Issue 2 (1957), pp. 125–131"
+  - title: "ABC allows us to count squarefrees"
+    authors: ["Andrew Granville"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1155/S1073792898000592"
+    location: "International Mathematics Research Notices, Vol. 1998, Issue 19 (1998), pp. 991–1009"
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: >-
+      GranvilleRidout proves the primitive input via ridout_of_granville and
+      Descent.strong. We reuse its multiplier, coefficient estimates and
+      comparison technique. This repository supplies the primitive-part
+      argument and the weak threshold.
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory"
+    relationship: builds-on
+    note: >-
+      The pinned GranvilleRidout dependency includes a Lean 4.35.0 port
+      of OpenAI's OAI modules for the obstruction and auxiliary estimates.
+  - id: "https://alpo.ge/statements_only.tar.gz"
+    relationship: other
+    note: >-
+      Comparison only. Alpöge's EffectiveRidout.lean uses the same polynomial,
+      root, prime and coordinate hypotheses at ε = 1/(t+1). Our multiplier
+      differs from ridoutExplicit. No proof is imported from the archive.
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J68", "11J25"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad's direction, Gemini Neon and GPT-6.3 Astra assisted
+    with mathematical development, Lean formalization, documentation and
+    local verification through ChatGPT and OpenAI Codex.
+
+status:
+  scope: >-
+    RidoutFullSolution.lean proves the single compared theorem. The challenge
+    placeholder is isolated. The cutoff is an explicit noncomputable real
+    expression. Both finite-place factors are coordinate norms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EffectiveRidoutFull.effective_ridout_nonprimitive"
+      file: "RidoutFullSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local agent review, kernel comparison, recursive axiom checks and
+    independent replay. No peer review or literature priority is claimed.
